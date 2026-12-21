@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLOCKCHEF – Meine Wohnung</title>
+<meta name="description" content="Das LIVE-Block-Game auf TikTok. Finde deine Wohnung, deine Stufe und deinen Platz.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="profilbild.png">
+<style>
+:root{--bg:#0b0b10;--card:#15151d;--card2:#1c1c27;--line:#2a2a38;--gold:#ffc83d;--gold2:#ff9f1a;--txt:#f2f2f5;--mut:#9a9aab;--red:#ff2d55;--teal:#2ec4b6;--pink:#ff4fd8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(11,11,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.04em;font-size:20px;color:var(--gold);display:flex;align-items:center;gap:6px}
+.badge{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;background:#2a2a33;color:var(--mut)}
+.badge.on{background:var(--red);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.on .dot{animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+.hbtn{width:34px;height:34px;border-radius:10px;background:var(--card2);display:grid;place-items:center;text-decoration:none;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:16px}
+section{display:none}section.act{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.live{background:linear-gradient(135deg,#2a0b14,#15151d);border-color:#4a1626}
+.live p{font-size:14px;margin:4px 0;color:#ffd7de}
+.live .off{color:var(--mut)}
+h2{font-size:15px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:22px;height:3px;background:var(--gold);border-radius:2px}
+h2 small{margin-left:auto;font-size:11px;color:var(--mut);letter-spacing:0;text-transform:none;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 100% 0,#3a2a08 0,#15151d 55%);border-color:#4a3a10}
+.kick{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.12em}
+.hero h1{font-size:40px;line-height:.95;font-weight:950;margin:8px 0 10px;text-transform:uppercase}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--mut);font-size:14px;margin-bottom:14px}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;background:#0e0e14;border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:14px;font-size:16px}
+.btn{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#2a1600;border:0;border-radius:14px;padding:14px 18px;font-weight:900;font-size:15px;cursor:pointer}
+.result{margin-top:12px}
+.res{display:flex;gap:12px;align-items:center}
+.res img{width:110px;height:94px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.res b{font-size:20px}
+.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.bar{height:10px;background:#2a2a33;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{font-size:26px;font-weight:900;display:block}
+.stat span{font-size:11px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.king{background:linear-gradient(135deg,#3a2c08,#1a1508);border-color:#6a5212;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
+.king .av{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#2a1600;display:grid;place-items:center;font-size:28px;font-weight:900;flex:none}
+.king .k{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.12em}
+.king b{font-size:24px;display:block}
+.crown{position:absolute;right:-10px;top:-10px;font-size:90px;opacity:.12}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.row.top{border-color:#6a5212;background:linear-gradient(90deg,#2a2208,#15151d)}
+.rk{width:30px;text-align:center;font-weight:900;color:var(--mut)}
+.row.top .rk{color:var(--gold)}
+.av2{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#111;flex:none}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm small{color:var(--mut);font-size:12px}
+.pts{text-align:right}.pts b{color:var(--gold);font-size:17px}.pts small{display:block;font-size:10px;color:var(--mut);letter-spacing:.1em}
+.scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.scroll::-webkit-scrollbar{display:none}
+.lv{position:relative;flex:0 0 150px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lv img{width:100%;height:110px;object-fit:cover;display:block;border-bottom:3px solid var(--c,#555)}
+.lv div{padding:10px}.lv b{font-size:14px;display:block}.lv small{color:var(--mut);font-size:12px}
+.lvn{position:absolute;margin:8px;background:rgba(0,0,0,.7);border-radius:8px;padding:2px 8px;font-weight:900}
+.foto{flex:0 0 260px;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.foto img{width:100%;height:200px;object-fit:cover;display:block}
+.foto div{padding:10px;font-size:13px}.foto small{color:var(--mut)}
+.plan{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.plan i{aspect-ratio:1;border-radius:2px;background:#2a2a33}
+.plan i.cam{background:var(--red)!important;box-shadow:0 0 8px var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11px;color:var(--mut)}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.ev{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;font-size:14px}
+.ev small{margin-left:auto;color:var(--mut);font-size:11px;white-space:nowrap}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--gold);color:#2a1600;font-weight:950;font-size:20px;display:grid;place-items:center}
+.step b{display:block;font-size:16px;margin-bottom:4px}.step p{color:#c8c8d4;font-size:14px;line-height:1.45}
+code{background:#2a2a38;border-radius:6px;padding:1px 6px;color:var(--gold);font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+summary{font-weight:800;cursor:pointer}details p{color:#c8c8d4;font-size:14px;margin-top:8px;line-height:1.45}
+.wa{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0d2a1a,#15151d);border-color:#1f5a36}
+.wa b{display:block}.wa small{color:var(--mut)}
+.wa a{margin-left:auto;background:#25d366;color:#05230f;font-weight:900;text-decoration:none;border-radius:999px;padding:10px 14px;white-space:nowrap}
+footer{text-align:center;color:var(--mut);font-size:12px;margin:26px 0 10px;line-height:1.6}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:rgba(11,11,16,.96);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button i{font-style:normal;font-size:19px}
+nav button.act{color:var(--gold)}
+.empty{color:var(--mut);font-size:14px}
+.rainbow{background:linear-gradient(90deg,#ff4d4d,#ffb84d,#fff04d,#4dff88,#4dd2ff,#b84dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">👑 BLOCKCHEF</div>
+  <div class="badge" id="badge"><span class="dot"></span><span id="badgeT">OFFLINE</span></div>
+  <a class="hbtn" id="ttLink" href="#" target="_blank" rel="noopener" title="TikTok">🎵</a>
+  <a class="hbtn" id="waLink" href="#" target="_blank" rel="noopener" title="WhatsApp-Kanal">💬</a>
+</header>
+
+<main>
+<!-- ======================= ÜBERSICHT ======================= -->
+<section id="s-home" class="act">
+  <div class="card live" id="liveCard"></div>
+  <div class="card hero">
+    <div class="kick">👑 BLOCKCHEF · SEASON 1</div>
+    <h1>Finde deine <span>Wohnung</span></h1>
+    <p>Tipp deinen TikTok-Namen ein und sieh deine Wohnung, deine Stufe und deinen Platz.</p>
+    <div class="search"><input id="q1" placeholder="Dein TikTok-Name" autocomplete="off" autocapitalize="off"><button class="btn" onclick="find('q1','r1')">Zeigen</button></div>
+    <div class="result" id="r1"></div>
+  </div>
+  <div class="grid" id="stats"></div>
+  <h2>Der Blockchef</h2>
+  <div id="kingBox"></div>
+  <h2>Bestenliste <small>Top 10</small></h2>
+  <div id="top10"></div>
+  <button class="btn" style="width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line)" onclick="tab('rang')">Ganze Bestenliste ansehen →</button>
+  <h2>Alle 30 Stufen <small><a href="#" onclick="tab('stufen');return false">Alle ansehen</a></small></h2>
+  <div class="scroll" id="lvScroll"></div>
+  <h2>Live aus der Block-Kamera <small>echte Fotos</small></h2>
+  <div class="scroll" id="fotos"></div>
+  <h2>Hausplan <small id="planInfo"></small></h2>
+  <div class="card"><div class="plan" id="plan"></div><div class="legend" id="legend"></div></div>
+  <h2>Gerade passiert</h2>
+  <div id="feed"></div>
+  <div class="card wa" style="margin-top:20px"><div><b>BLOCKCHEF-Kanal auf WhatsApp</b><small>News aus dem Block: wer Blockchef der Woche ist und was als Nächstes gebaut wird.</small></div><a id="waBtn" href="#" target="_blank" rel="noopener">Zum Kanal</a></div>
+</section>
+
+<!-- ======================= MEINE WOHNUNG ======================= -->
+<section id="s-me">
+  <div class="card live" id="liveCard2"></div>
+  <div class="card"><div class="search"><input id="q2" placeholder="Dein TikTok-Name" autocomplete="off" autocapitalize="off"><button class="btn" onclick="find('q2','r2')">Suchen</button></div>
+  <p class="empty" style="margin-top:10px">Gib deinen TikTok-Namen ein – ohne @, so wie er in deinem Profil steht.</p>
+  <div class="result" id="r2"></div></div>
+</section>
+
+<!-- ======================= RANGLISTE ======================= -->
+<section id="s-rang">
+  <h2>Bestenliste <small id="rangCount"></small></h2>
+  <div class="search" style="margin-bottom:12px"><input id="q3" placeholder="Name filtern" oninput="renderRang()" autocomplete="off"></div>
+  <div id="rangAll"></div>
+</section>
+
+<!-- ======================= STUFEN ======================= -->
+<section id="s-stufen">
+  <h2>Alle 30 Stufen</h2>
+  <p class="empty" style="margin-bottom:14px">Mit jeder Stufe wird deine Wohnung live im Spiel umgebaut. Ab Stufe 5 wohnt ein Haustier bei dir, ab Stufe 23 leuchtet dein Name in Regenbogenfarben.</p>
+  <div class="grid" id="lvGrid"></div>
+</section>
+
+<!-- ======================= SO GEHT'S ======================= -->
+<section id="s-hilfe">
+  <h2>So geht's</h2>
+  <div class="card step"><div class="n">1</div><div><b>Das Spiel läuft im LIVE</b><p>BLOCKCHEF läuft im TikTok-LIVE von <a id="ttLink2" href="#" target="_blank">@blockchef</a>. Der Blockchef führt durch den Block und redet mit dem Chat.</p></div></div>
+  <div class="card step"><div class="n">2</div><div><b>Mitmachen = eigene Wohnung</b><p>Schreib <code>block</code> in den Chat – du ziehst ein, mit deinem Namen über der Tür.</p></div></div>
+  <div class="card step"><div class="n">3</div><div><b>Aufsteigen</b><p>Jedes Geschenk gibt XP (1 Coin = 1 XP). Mit jeder Stufe wird deine Wohnung umgebaut – von Matratze und Umzugskarton bis zur goldenen Krone.</p></div></div>
+  <div class="card step"><div class="n">4</div><div><b>Bis Stufe 30</b><p>Ab Stufe 5 hast du ein Haustier (Katze, Hund, Fuchs, Panda, Tiger, Mini-Drache). Ab Stufe 23 leuchtet dein Name in Regenbogenfarben. Stufe 30 ist der BLOCKCHEF.</p></div></div>
+  <div class="card step"><div class="n">5</div><div><b>Deine Wohnung im Stream</b><p>Schreib <code>info</code> – die Kamera fährt zu deiner Wohnung und du siehst, wie viel XP noch fehlt. Mit <code>rang</code> siehst du deinen Platz.</p></div></div>
+  <div class="card step"><div class="n">6</div><div><b>Platz 1 = Blockchef</b><p>Wer ganz oben steht, trägt die Krone über der Tür. Wer ihn überholt, übernimmt den Thron.</p></div></div>
+  <div class="card step"><div class="n">7</div><div><b>Hausparty</b><p>Etwa alle 12 Minuten – oder wenn das Party-Meter voll ist – steigt die Hausparty. Schreib schnell <code>party</code> in den Chat: die ersten fünf bekommen +25 XP.</p></div></div>
+  <div class="card step"><div class="n">8</div><div><b>WhatsApp-Kanal</b><p>News aus dem Block, wer Blockchef der Woche ist und was als Nächstes gebaut wird. <a id="waLink2" href="#" target="_blank">Zum Kanal</a></p></div></div>
+  <h2>Fragen</h2>
+  <details><summary>Ich finde meinen Namen nicht.</summary><p>Gib deinen TikTok-Namen ohne @ ein. Du musst im LIVE mindestens einmal <code>block</code> geschrieben oder ein Geschenk geschickt haben. Die Seite aktualisiert sich alle paar Minuten.</p></details>
+  <details><summary>Wie schnell wird die Seite aktualisiert?</summary><p>Während der LIVE läuft, ungefähr jede Minute. Unten steht, wann die Daten zuletzt aktualisiert wurden.</p></details>
+  <details><summary>Kann ich meine Wohnung verlieren?</summary><p>Nein. Deine Wohnung und deine XP bleiben gespeichert, auch wenn du mal nicht im LIVE bist.</p></details>
+  <details><summary>Wer ist der Blockchef?</summary><p>Der Typ mit Cap und Goldkette, der im LIVE durchs Wohnzimmer läuft – und der Titel für Platz 1.</p></details>
+</section>
+
+<footer>BLOCKCHEF · ein Spiel im TikTok-LIVE von <a id="ttLink3" href="#" target="_blank">@blockchef</a><br><span id="stand">Lade Daten…</span></footer>
+</main>
+
+<nav>
+  <button data-t="home" class="act" onclick="tab('home')"><i>⌂</i>Übersicht</button>
+  <button data-t="me" onclick="tab('me')"><i>🚪</i>Meine Wohnung</button>
+  <button data-t="rang" onclick="tab('rang')"><i>🏆</i>Rangliste</button>
+  <button data-t="stufen" onclick="tab('stufen')"><i>📈</i>Stufen</button>
+  <button data-t="hilfe" onclick="tab('hilfe')"><i>?</i>So geht's</button>
+</nav>
+
+<script src="config.js"></script>
+<script>
+const C = window.BLOCKCHEF || {};
+const RAW = `https://raw.githubusercontent.com/${C.owner}/${C.repo}/${C.branch}/`;
+const API = `https://api.github.com/repos/${C.owner}/${C.repo}/contents/data.json?ref=${C.branch}`;
+let D = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().replace(/^@/, '').trim();
+const ago = t => { const s = Math.max(0, Math.round(Date.now() / 1000 - t)); return s < 60 ? 'gerade eben' : s < 3600 ? `vor ${Math.round(s / 60)} Min.` : `vor ${Math.round(s / 3600)} Std.`; };
+const lvImg = n => `stufen/stufe_${n}.jpg`;
+const colorOf = n => D?.stufen?.[n - 1]?.farbe || '#888';
+
+for (const id of ['ttLink', 'ttLink2', 'ttLink3']) $(id).href = C.tiktok || '#';
+for (const id of ['waLink', 'waLink2', 'waBtn']) $(id).href = C.whatsapp || '#';
+
+function tab(t) {
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('act', s.id === 's-' + t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('act', b.dataset.t === t));
+  window.scrollTo({ top: 0 });
+}
+
+async function load() {
+  if (location.hostname === 'localhost' || location.protocol === 'file:') {
+    try { D = await (await fetch('data.json?t=' + Date.now())).json(); render(); } catch (e) {}
+    return;
+  }
+  try {
+    const r = await fetch(API, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) throw 0;
+    D = await r.json();
+  } catch (e) {
+    try { D = await (await fetch(RAW + 'data.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e2) {}
+  }
+  if (D) render();
+}
+
+function isLive() { return D && D.live && (Date.now() / 1000 - D.stand_unix) < 240; }
+
+function render() {
+  const live = isLive();
+  $('badge').classList.toggle('on', live);
+  $('badgeT').textContent = live ? 'LIVE' : 'OFFLINE';
+  const lc = live
+    ? `<p><b>● LIVE · ${D.zuschauer} Zuschauer</b></p>
+       ${D.kamera?.n ? `<p>🎥 Kamera bei Wohnung ${D.kamera.w} · ${esc(D.kamera.n)}</p>` : ''}
+       <p>${D.party_laeuft ? '🎉 <b>HAUSPARTY läuft – schreib „party“ in den Chat!</b>' : `🎉 Nächste Hausparty in ~${Math.max(1, Math.round(D.party_in_sek / 60))} Min.`}</p>`
+    : `<p class="off">Gerade offline – der nächste LIVE kommt bald. <a href="${C.tiktok}" target="_blank">Folgen, um nichts zu verpassen</a></p>`;
+  $('liveCard').innerHTML = lc; $('liveCard2').innerHTML = lc;
+  $('stats').innerHTML = `
+    <div class="stat"><b>${D.belegt.toLocaleString('de')}</b><span>Bewohner</span></div>
+    <div class="stat"><b>${D.belegt} / ${D.wohnungen}</b><span>Wohnungen belegt</span></div>
+    <div class="stat"><b>St. ${D.hoechste_stufe}</b><span>Höchste Stufe</span></div>
+    <div class="stat"><b>${D.party_meter} %</b><span>Party-Meter</span><div class="bar"><i style="width:${D.party_meter}%;background:var(--pink)"></i></div></div>`;
+  const k = D.spieler[0];
+  $('kingBox').innerHTML = k ? `<div class="card king"><div class="crown">👑</div><div class="av">${esc(k.n[0] || '?').toUpperCase()}</div><div>
+      <div class="k">👑 SITZT IM PENTHOUSE</div><b>${esc(k.n)}</b><div class="meta">@${esc(k.u)} · Stufe ${k.s} · ${k.xp.toLocaleString('de')} XP</div></div></div>`
+    : '<p class="empty">Noch niemand – schreib im LIVE „block“!</p>';
+  $('top10').innerHTML = D.spieler.slice(0, 10).map(row).join('') || '<p class="empty">Noch keine Bewohner.</p>';
+  $('lvScroll').innerHTML = D.stufen.map((s, i) => lvCard(s, i + 1)).join('');
+  $('lvGrid').innerHTML = D.stufen.map((s, i) => lvCard(s, i + 1, true)).join('');
+  $('fotos').innerHTML = (D.fotos || []).map(f => `<div class="foto"><img loading="lazy" src="${RAW}fotos/${f.file}?v=${f.v}" alt=""><div><b>${esc(f.n)}</b> · Wohnung ${f.w}<br><small>Stufe ${f.s} · ${esc(f.zeit)} Uhr</small></div></div>`).join('') || '<p class="empty">Fotos kommen, sobald der LIVE läuft.</p>';
+  // Hausplan
+  const byApt = {}; D.spieler.forEach(p => byApt[p.w] = p);
+  let cells = '';
+  for (let w = 1; w <= D.wohnungen; w++) {
+    const p = byApt[w];
+    const cam = D.kamera?.w === w && live;
+    cells += `<i class="${cam ? 'cam' : ''}" title="${p ? esc(p.n) + ' · Stufe ' + p.s : 'frei'}" style="${p ? `background:${colorOf(p.s)}` : ''}"></i>`;
+  }
+  $('plan').innerHTML = cells;
+  $('planInfo').textContent = `${D.belegt} von ${D.wohnungen} Wohnungen belegt`;
+  $('legend').innerHTML = `<span style="--c:#2a2a33">frei</span><span style="--c:${colorOf(1)}">Stufe 1–9</span><span style="--c:${colorOf(15)}">Stufe 10–19</span><span style="--c:${colorOf(25)}">Stufe 20–29</span><span style="--c:${colorOf(30)}">Stufe 30</span><span style="--c:var(--red)">Kamera gerade</span>`;
+  $('feed').innerHTML = (D.gerade || []).slice(0, 15).map(e => `<div class="ev">🔑 <span>${esc(e.text)}</span><small>${ago(e.t)}</small></div>`).join('') || '<p class="empty">Noch nichts passiert.</p>';
+  renderRang();
+  $('stand').textContent = 'Stand: ' + new Date(D.stand_unix * 1000).toLocaleString('de-DE');
+}
+
+function row(p) {
+  const nm = p.s >= 23 ? `<span class="rainbow">${esc(p.n)}</span>` : esc(p.n);
+  return `<div class="row ${p.r === 1 ? 'top' : ''}"><div class="rk">${p.r === 1 ? '👑' : p.r}</div>
+    <div class="av2" style="background:${colorOf(p.s)}">${esc((p.n[0] || '?').toUpperCase())}</div>
+    <div class="nm"><b>${nm}</b><small>Wohnung ${p.w} · Stufe ${p.s} · ${esc(D.stufen[p.s - 1]?.name || '')}</small></div>
+    <div class="pts"><b>${p.xp.toLocaleString('de')}</b><small>XP</small></div></div>`;
+}
+
+function lvCard(s, n, wide) {
+  return `<div class="lv" style="--c:${s.farbe};${wide ? 'flex:none' : ''}"><div class="lvn" style="position:absolute">${n}</div><img loading="lazy" src="${lvImg(n)}" alt="" onerror="this.style.background='${s.farbe}';this.removeAttribute('src')">
+    <div><b>${esc(s.name)}</b><small>ab ${s.xp.toLocaleString('de')} XP${n === 5 ? ' · Haustier' : ''}${n === 23 ? ' · Regenbogen' : ''}</small></div></div>`;
+}
+
+function renderRang() {
+  if (!D) return;
+  const q = norm($('q3').value);
+  const list = D.spieler.filter(p => !q || norm(p.n).includes(q) || norm(p.u).includes(q));
+  $('rangCount').textContent = `${D.spieler.length} Bewohner`;
+  $('rangAll').innerHTML = list.slice(0, 300).map(row).join('') || '<p class="empty">Niemand gefunden.</p>';
+}
+
+function find(inp, out) {
+  const q = norm($(inp).value);
+  if (!q || !D) return;
+  const p = D.spieler.find(x => norm(x.u) === q) || D.spieler.find(x => norm(x.n) === q) || D.spieler.find(x => norm(x.u).includes(q) || norm(x.n).includes(q));
+  if (!p) { $(out).innerHTML = `<p class="empty">Nicht gefunden. Schreib im LIVE <code>block</code>, dann ziehst du ein!</p>`; return; }
+  const next = D.stufen[p.s];
+  const cur = D.stufen[p.s - 1];
+  const pct = next ? Math.round(100 * (p.xp - cur.xp) / (next.xp - cur.xp)) : 100;
+  $(out).innerHTML = `<div class="card" style="margin:0;background:var(--card2)"><div class="res"><img src="${lvImg(p.s)}" onerror="this.style.display='none'" alt="">
+    <div><b>${esc(p.n)}</b><div class="meta">Wohnung ${p.w} · Platz ${p.r}</div><div class="meta">Stufe ${p.s}: <b style="font-size:14px;color:${cur.farbe}">${esc(cur.name)}</b></div></div></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="meta" style="margin-top:6px">${next ? `${p.xp.toLocaleString('de')} XP · noch ${(next.xp - p.xp).toLocaleString('de')} XP bis Stufe ${p.s + 1} (${esc(next.name)})` : 'Maximalstufe erreicht – BLOCKCHEF!'}</div></div>`;
+}
+['q1', 'q2'].forEach((id, i) => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') find(id, ['r1', 'r2'][i]); }));
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
